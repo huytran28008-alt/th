@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giới thiệu bản thân - Trần Minh Huy</title>
+  <meta name="description" content="Trang giới thiệu bản thân của Trần Minh Huy (12A3 - THPT Mai Thanh Thế)" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --primary: #1b4d89;
+      --primary-700: #2e6da4;
+      --bg1: #e6f0ff;
+      --bg2: #f2f7fa;
+      --ink: #333;
+      --muted: #666;
+      --card: #ffffff;
+      --radius: 18px;
+      --shadow: 0 0 25px rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(to bottom right, var(--bg1), var(--bg2));
+      margin: 0;
+      padding: 24px;
+      color: var(--ink);
+    }
+    .container {
+      max-width: 900px;
+      background: var(--card);
+      margin: 32px auto;
+      padding: 28px 28px 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .container::before, .container::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #dce7f7 20%, transparent 20%);
+      background-size: 22px 22px;
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .container::before { top: -25px; left: -25px; }
+    .container::after { bottom: -25px; right: -25px; transform: rotate(180deg); }
+    header { text-align: center; position: relative; z-index: 1; }
+    h1 {
+      color: var(--primary);
+      font-size: clamp(1.8rem, 2.2vw + 1rem, 2.5rem);
+      margin: 0 0 10px;
+      animation: moveText 4s infinite ease-in-out;
+    }
+    @keyframes moveText {
+      0%, 100% { transform: translateY(0); color: var(--primary); }
+      50% { transform: translateY(-6px); color: var(--primary-700); }
+    }
+    .avatar {
+      text-align: center;
+      margin: 16px 0 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .avatar img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid var(--primary);
+      object-fit: cover;
+      box-shadow: 0 6px 22px rgba(27, 77, 137, 0.18);
+    }
+    .ten {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 8px;
+      letter-spacing: 0.6px;
+    }
+    h2 {
+      color: var(--primary-700);
+      border-left: 6px solid var(--primary-700);
+      padding-left: 10px;
+      margin: 24px 0 12px;
+      font-size: 1.2rem;
+    }
+    p, li { line-height: 1.75; font-size: 1.05rem; }
+    ul { margin-left: 22px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+    .card {
+      border: 1px solid #e8eef7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fbfdff;
+    }
+    .highlight { color: var(--primary); font-weight: 700; }
+    .btns { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #d4e0f3;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: transform .12s ease, background .12s ease;
+      background: #f7fbff;
+    }
+    .btn:hover { transform: translateY(-1px); background: #eef6ff; }
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    /* Social bar */
+    .social {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .social a {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid #d4e0f3;
+      background: #f7fbff;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .social a:hover { transform: translateY(-1px); background: #eef6ff; }
+    .social svg { width: 18px; height: 18px; }
+    /* Responsive tweaks */
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Giới thiệu bản thân</h1>
+      <div class="avatar">
+        <img src="media/avatar.jpg" alt="Ảnh cá nhân của Minh Huy" loading="lazy" />
+        <div class="ten">Minh Huy</div>
+      </div>
+
+      <!-- SOCIAL LINKS -->
+      <div class="social" aria-label="Liên kết mạng xã hội">
+        <a href="https://facebook.com/your.profile" target="_blank" rel="noopener" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.57 9.87v-6.98H7.9V12h2.53V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.98A10 10 0 0 0 22 12"/></svg>
+          Facebook
+        </a>
+        <a href="https://zalo.me/yourid" target="_blank" rel="noopener" title="Zalo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16l-4-3H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3.5 4.5h2L7 13.5h-2L7.5 7.5zm4 0h2v6h-2v-6zm5.5 0 2 6h-2l-.3-1h-1.4l-.3 1h-2l2-6h2zm-.9 3.5-.4-1.5-.4 1.5h.8z"/></svg>
+          Zalo
+        </a>
+        <a href="mailto:huytran2808.vn@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z"/></svg>
+          Email
+        </a>
+      </div>
+    </header>
+
+    <section aria-labelledby="ttcn">
+      <h2 id="ttcn">Thông tin cá nhân</h2>
+      <div class="grid">
+        <div class="card"><strong>Họ và tên:</strong> Trần Minh Huy</div>
+        <div class="card"><strong>Lớp:</strong> 12A3</div>
+        <div class="card"><strong>Trường:</strong> THPT Mai Thanh Thế</div>
+        <div class="card"><strong>Ngày sinh:</strong> 02/08/2008</div>
+        <div class="card"><strong>Nơi ở hiện tại:</strong> Ngã Năm, Cần Thơ</div>
+        <div class="card"><strong>Liên hệ:</strong> 0353&nbsp;595&nbsp;660</div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bio">
+      <h2 id="bio">Đôi nét về bản thân</h2>
+      <p>Xin chào! Tôi là <span class="highlight">Trần Minh Huy</span>, hiện đang là học sinh lớp 12A3, trường THPT Mai Thanh Thế. Tôi sinh ra và lớn lên tại tỉnh Sóc Trăng cũ, nay là phường Ngã Năm, thành phố Cần Thơ.</p>
+      <p>Trong suốt quá trình học tập, tôi đã trải qua nhiều năm tháng ý nghĩa cùng thầy cô và bạn bè tại các lớp:</p>
+      <ul>
+        <li>1E, 2B, 3A, 4A, 5A, 6A4, 7A3, 8A2, 9A2, 10A2, 11A2 và hiện nay là 12A3.</li>
+      </ul>
+      <p>Tôi luôn cố gắng học tập, rèn luyện và hoàn thiện bản thân để hướng tới những mục tiêu cao hơn trong tương lai.</p>
+    </section>
+
+    <section aria-labelledby="sothich">
+      <h2 id="sothich">Sở thích cá nhân</h2>
+      <p>Tôi có niềm yêu thích đặc biệt với môn <strong>bóng chuyền</strong>. Đây là môn thể thao giúp tôi rèn luyện sức khỏe, tinh thần đồng đội và khả năng phối hợp trong tập thể.</p>
+      <p>Ngoài ra, tôi cũng yêu thích nghe nhạc và xem phim — những hoạt động giúp tôi thư giãn sau giờ học, đồng thời mở rộng cảm xúc và học hỏi thêm nhiều điều thú vị trong cuộc sống.</p>
+    </section>
+
+    <section aria-labelledby="video">
+      <h2 id="video">Video</h2>
+      <p>Đặt file video vào thư mục <code>/media</code> và đổi tên thành <code>Bai1.mp4</code> (hoặc cập nhật đường dẫn bên dưới).</p>
+      <video src="media/Bai1.mp4" controls playsinline style="width:100%; max-width: 720px; border-radius:12px; box-shadow: 0 6px 18px rgba(0,0,0,.08)"></video>
+    </section>
+
+    <section aria-labelledby="dinhhuong">
+      <h2 id="dinhhuong">Định hướng tương lai</h2>
+      <p>Trong tương lai, tôi đặt mục tiêu thi đậu vào <strong>Trường Sĩ quan Công binh</strong> để được học tập, rèn luyện và trưởng thành trong môi trường quân đội. Tôi mong muốn trở thành một quân nhân có bản lĩnh, kỷ luật và tinh thần cống hiến vì Tổ quốc.</p>
+      <p>Bên cạnh đó, tôi sẽ không ngừng nỗ lực học tập, rèn luyện thể chất và trau dồi phẩm chất đạo đức, nhằm xứng đáng với ước mơ và con đường mà mình đã lựa chọn.</p>
+    </section>
+
+    <section aria-labelledby="lienquan">
+      <h2 id="lienquan">Liên quan</h2>
+      <div class="btns">
+        <a class="btn" href="https://xitrumcute.github.io/page12a3/index.html" target="_blank" rel="noopener">12A3</a>
+      </div>
+    </section>
+
+    <footer>© 2025 – Trần Minh Huy 12A3</footer>
+  </main>
+</body>
+</html>
